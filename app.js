@@ -5,7 +5,7 @@
   const detail = get("detail");
   const dialog = get("zoom");
   const modes = get("modes");
-  const { providers, reference } = window.payDirectory;
+  const { providers, reference, institutions } = window.payDirectory;
   const normalize = text => text.normalize("NFKC").toLowerCase().replace(/[\s+_-]/g, "");
   let mode = "compare";
   let active = "";
@@ -42,7 +42,6 @@
         icon.alt = "";
       } else icon.setAttribute("aria-hidden", "true");
       const title = element("span", brand.name);
-      if (brand.bank) title.append(element("small", "TWQR", "bank-tag"));
       link.append(icon, title);
       return link;
     }));
@@ -55,17 +54,19 @@
     const article = element("article", "", "screen-card");
     const header = element("div", "", "screen-header");
     header.append(element("h3", label), element("p", purpose));
+    if (data.shared) header.append(element("p", "臺灣行動支付 App 共用畫面", "shared-note"));
     const body = element("div", "", "image-wrap");
     if (data.image) {
       const button = element("button", "", "shot");
       button.type = "button";
-      button.setAttribute("aria-label", "放大" + brand.name + label + "官方畫面");
+      button.setAttribute("aria-label", "放大" + (data.shared ? "共用" : brand.name) + label + "官方畫面");
       const image = element("img");
+      const subject = data.shared ? "臺灣行動支付 App 共用" : brand.name;
       image.src = data.image;
-      image.alt = brand.name + label + "官方教學畫面";
+      image.alt = subject + label + "官方教學畫面";
       button.append(image, element("span", "放大畫面"));
       button.addEventListener("click", () => {
-        get("zoom-title").textContent = brand.name + "｜" + label;
+        get("zoom-title").textContent = subject + "｜" + label;
         get("zoom-image").src = image.src;
         get("zoom-image").alt = image.alt;
         dialog.showModal();
@@ -79,19 +80,32 @@
     const source = element("div", "", "source");
     if (data.note) source.append(element("div", data.note));
     source.append(sourceLink(data.label, data.url));
+    if (data.bankSource) source.append(element("span", " · "), sourceLink(data.bankSource.label, data.bankSource.url));
     article.append(header, body, source);
     return article;
   }
 
   function render() {
     const id = location.hash.slice(1).replace(/^twqr\//, "");
-    const item = id === "twqr" ? reference : providers.find(entry => entry.id === id);
-    active = item?.id || "";
+    const item = [...providers, ...institutions].find(entry => entry.id === id);
+    active = item?.bank ? reference.id : item?.id || "";
     updateBrands();
     detail.hidden = !item;
     if (!item) return;
     get("detail-title").textContent = item.name;
     get("app-name").textContent = item.app;
+    const bankList = get("bank-list");
+    const showBanks = item.bank || item === reference;
+    bankList.hidden = !showBanks;
+    if (showBanks) {
+      const links = institutions.map(bank => {
+        const link = element("a", bank.name);
+        link.href = "#twqr/" + bank.id;
+        if (bank === item) link.setAttribute("aria-current", "page");
+        return link;
+      });
+      bankList.replaceChildren(element("h3", "選擇銀行"), ...links);
+    }
     const screens = get("screens");
     screens.classList.toggle("single", mode !== "compare");
     screens.replaceChildren(...(mode === "compare" ? ["ride", "pay"] : [mode]).map(key => screen(item, key)));

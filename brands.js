@@ -89,12 +89,19 @@
     ]
   };
   const [reference, ...payments] = catalog;
+  const sharedRide = bankSource => bankSource.image ? bankSource : {
+    ...reference.ride,
+    shared: true,
+    note: "臺灣行動支付 App 共用畫面。綁定銀行與帳戶資訊會依設定顯示。",
+    bankSource
+  };
   const institutions = banks.map(([id, name, alias]) => ({
     id, name, alias: alias + " TWQR 台灣Pay 臺灣行動支付",
     app: "TWQR 合作金融機構", logo: logo("twqr"), bank: true,
-    ride: bankSources[id][0],
+    ride: sharedRide(bankSources[id][0]),
     pay: bankSources[id][1]
   }));
-  window.payDirectory = {reference, providers: [...payments, ...institutions]};
+  reference.alias += " " + institutions.map(bank => bank.name + " " + bank.alias).join(" ");
+  window.payDirectory = {reference, providers: [reference, ...payments], institutions};
 })();
 
