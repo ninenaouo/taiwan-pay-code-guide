@@ -27,7 +27,7 @@
       pay:shot("ipass-pay","https://web.i-pass.com.tw/Page/Tools","一卡通・便捷服務","「付款碼」可與會員卡、手機載具合併顯示。")},
     {id:"line",name:"LINE Pay Money",app:"LINE Pay App",alias:"LINE 賴 linepay",
       ride:cityRide("line",8,"付款區切至「乘車碼」頁籤。"),
-      pay:shot("line-pay",faq + "#page=8","北市乘車碼問答・第 8 頁","同一份教學中的 LINE Pay「付款條碼」畫面。")},
+      pay:shot("line-money-pay","https://static-mrc-pay.line-scdn.net/portal-resources/tw/conference_en/attached/202512/oX8TuXn5wP4VccBq.pdf#page=17","LINE Pay 官方簡報・第 17 頁","展開的是「我的條碼」，付款工具顯示 LINE Pay Money 餘額。")},
     {id:"easy",name:"悠遊付",app:"Easy Wallet 悠遊付 App",alias:"悠遊卡 easy wallet easycard",
       ride:cityRide("easy",3,"頁首顯示「乘車碼」，下方有適用交通工具。"),
       pay:shot("easy-pay","https://easywallet.easycard.com.tw/tutorial/step?cls=300000000","悠遊付・出示付款碼","掃描區下方可選付款工具。")},
@@ -89,17 +89,11 @@
     ]
   };
   const [reference, ...payments] = catalog;
-  const shared = (bankSource, key) => bankSource.image ? bankSource : {
-    ...reference[key],
-    note: "臺灣行動支付 App 共用操作畫面。",
-    shared: true,
-    bankSource
-  };
   const institutions = banks.map(([id, name, alias]) => ({
     id, name, alias: alias + " TWQR 台灣Pay 臺灣行動支付",
     app: "TWQR 合作金融機構", logo: logo("twqr"), bank: true,
-    ride: shared(bankSources[id][0], "ride"),
-    pay: shared(bankSources[id][1], "pay")
+    ride: bankSources[id][0],
+    pay: bankSources[id][1]
   }));
   window.payDirectory = {reference, providers: [...payments, ...institutions]};
 })();

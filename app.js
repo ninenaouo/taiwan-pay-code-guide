@@ -73,16 +73,12 @@
       body.append(button);
     } else {
       const missing = element("div", "", "missing");
-      missing.append(element("strong", "畫面待補"), element("span", "可先查閱官方操作資料"));
+      missing.append(element("strong", brand.bank ? "銀行專屬畫面待補" : "畫面待補"), element("span", "可先查閱官方操作資料"));
       body.append(missing);
     }
     const source = element("div", "", "source");
-    if (data.shared) {
-      source.append(element("div", "專屬畫面待補 · 上方為共用 App", "shared-note"));
-    }
     if (data.note) source.append(element("div", data.note));
     source.append(sourceLink(data.label, data.url));
-    if (data.bankSource) source.append(element("span", " · "), sourceLink(data.bankSource.label, data.bankSource.url));
     article.append(header, body, source);
     return article;
   }
