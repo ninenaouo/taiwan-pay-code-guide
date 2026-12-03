@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="查找臺灣支付品牌的乘車碼與一般付款碼，並排查看官方操作畫面。">
+<title>乘車碼・付款碼辨識</title><link rel="stylesheet" href="style.css"><script defer src="brands.js"></script><script defer src="app.js"></script></head>
+<body>
+<header class="site-header"><div class="wrap header-inner"><a href="#" class="identity"><span class="mark" aria-hidden="true">▦</span> 乘車碼辨識</a><a class="official" href="https://web.metro.taipei/QRCode/multipayment/QRPage/industry.html" target="_blank" rel="noopener">北捷官方資料</a></div></header>
+<main class="wrap">
+<section class="hero" aria-labelledby="title">
+  <div class="hero-copy"><h1 id="title">乘車碼<span>・</span>付款碼</h1><p>搜尋支付品牌，並排辨識搭車與店家結帳的 App 畫面。</p></div>
+  <div class="search"><label for="search">快速搜尋品牌</label><div class="search-field"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="例如 街口、LINE、第一銀行" autocomplete="off"><button id="clear" type="button" aria-label="清除搜尋" hidden>清除</button></div></div>
+</section>
+<section aria-labelledby="brands-title" class="brands-section"><div class="section-head"><h2 id="brands-title">品牌快捷入口</h2><span id="count" role="status"></span></div><div id="brands" class="brand-grid"></div><p id="no-results" hidden>找不到符合的品牌，試試品牌簡稱或銀行名稱。</p></section>
+<section id="detail" aria-labelledby="detail-title" hidden>
+<div class="detail-head"><div><p class="eyebrow">畫面辨識</p><h2 id="detail-title" tabindex="-1"></h2><p id="app-name"></p></div><div id="modes" role="group" aria-label="顯示方式"><button type="button" data-mode="compare" aria-pressed="true">並排比較</button><button type="button" data-mode="ride" aria-pressed="false">乘車碼</button><button type="button" data-mode="pay" aria-pressed="false">付款碼</button></div></div>
+<div id="screens" class="screen-grid"></div>
+</section>
+</main>
+<footer class="wrap">畫面擷取自官方公開教學，供辨識參考。實際介面可能隨 App 版本變動。</footer>
+<dialog id="zoom"><div class="zoom-head"><strong id="zoom-title"></strong><button id="close" type="button">關閉</button></div><img id="zoom-image" alt=""></dialog>
+<noscript>請啟用 JavaScript 以搜尋品牌和比較畫面。</noscript>
+</body></html>
