@@ -13,3 +13,5 @@ dialog{border:0;border-radius:15px;max-width:min(90vw,650px);max-height:92vh;pad
 .screen-header .shared-note{color:var(--teal);font-weight:750;min-height:0}
 
 #bank-list{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}#bank-list h3{width:100%;margin:0 0 2px;font-size:1rem}#bank-list a{display:flex;align-items:center;min-height:40px;padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:white;font-size:.9rem;text-decoration:none}#bank-list a[aria-current="page"]{background:#153b46;color:white}
+
+.ride-guide{padding:10px 12px;border-bottom:1px solid var(--line);background:#eef7f4;font-size:.9rem}.ride-guide summary{cursor:pointer;font-weight:750;color:var(--teal)}.ride-guide ol{padding-left:1.4em}.ride-guide li+li{margin-top:8px}.ride-guide img{display:block;max-width:min(100%,210px);height:auto;margin:8px 0;border:1px solid var(--line);border-radius:6px}

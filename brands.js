@@ -5,7 +5,19 @@
   const image = name => name ? "assets/" + name + ".webp" : "";
   const shot = (name, url, label, note) => ({image:image(name), url, label, note});
   const metroPdf = (file, page, query = "") => metro + "pdf/" + encodeURIComponent(file + ".pdf") + query + "#page=" + page;
-  const cityRide = (id, page, note) => shot(id + "-ride", faq + "#page=" + page, "北市乘車碼問答・第 " + page + " 頁", note);
+  const citySteps = {
+    easy: ["從首頁選擇「乘車碼」。", "輸入密碼或使用生物辨識。", "開啟乘車碼後，將畫面對準驗票設備。"],
+    ipass: ["在首頁功能區點選「乘車碼」。", "輸入密碼或使用生物辨識。", "出示畫面上的乘車碼。"],
+    icash: ["在 icash Pay 首頁點「生活服務」，再選「乘車碼」。", "輸入 6 位數安全密碼，或使用已設定的生物辨識。", "畫面顯示「乘車碼」後，將 QR Code 對準驗票設備。"],
+    px: ["在全支付首頁選擇「乘車碼」。", "輸入支付密碼或使用生物辨識。", "出示畫面上的乘車碼。"],
+    jko: ["在街口支付首頁選擇「乘車碼」。", "輸入密碼或使用生物辨識。", "出示畫面上的乘車碼。"],
+    line: ["開啟 LINE Pay App，在首頁上拉「我要付款」。", "看到條碼後，在條碼選項向右滑並切到「乘車碼」。", "確認畫面顯示乘車碼，再對準驗票設備。"]
+  };
+  const cityRide = (id, page, note) => ({
+    ...shot(id + "-ride", faq + "#page=" + page, "北市乘車碼問答・第 " + page + " 頁", note),
+    steps: citySteps[id],
+    stepImages: id === "icash" ? [image("icash-ride-open"), image("icash-ride-verify"), image("icash-ride")] : undefined
+  });
   const logo = id => "assets/logo-" + id + (["twqr","jko"].includes(id) ? ".svg" : ".webp");
   const banks = [
     ["bot","臺灣銀行","台灣銀行 台銀 臺銀"],
