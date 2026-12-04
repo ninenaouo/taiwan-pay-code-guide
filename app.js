@@ -83,21 +83,8 @@
     if (data.bankSource) source.append(element("span", " · "), sourceLink(data.bankSource.label, data.bankSource.url));
     article.append(header);
     if (data.steps) {
-      const tutorial = element("details", "", "ride-guide");
-      tutorial.append(element("summary", "乘車碼開啟教學"));
-      const steps = element("ol");
-      data.steps.forEach((instruction, index) => {
-        const step = element("li", instruction);
-        if (data.stepImages?.[index]) {
-          const img = element("img");
-          img.src = data.stepImages[index];
-          img.alt = "操作步驟 " + (index + 1) + " 的官方畫面";
-          img.loading = "lazy";
-          step.append(img);
-        }
-        steps.append(step);
-      });
-      tutorial.append(steps, sourceLink("查看完整官方教學", data.url));
+      const tutorial = element("a", "看乘車碼開啟教學", "ride-guide-link");
+      tutorial.href = "tutorial.html#" + brand.id;
       article.append(tutorial);
     }
     article.append(body, source);
