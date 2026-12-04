@@ -82,9 +82,9 @@
     source.append(sourceLink(data.label, data.url));
     if (data.bankSource) source.append(element("span", " · "), sourceLink(data.bankSource.label, data.bankSource.url));
     article.append(header);
-    if (data.steps) {
+    if (data.tutorial) {
       const tutorial = element("a", "看乘車碼開啟教學", "ride-guide-link");
-      tutorial.href = "tutorial.html#" + brand.id;
+      tutorial.href = data.tutorial;
       article.append(tutorial);
     }
     article.append(body, source);
