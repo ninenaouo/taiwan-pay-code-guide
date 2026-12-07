@@ -69,7 +69,7 @@
     ],
     hncb: [
       shot("", "https://www.twmp.com.tw/Features_features?n1=462764666e784bd8bea2dbbd62ce2bcb", "臺灣行動支付・適用銀行"),
-      shot("", "https://card.hncb.com.tw/wps/portal/HNCB/per_finance/finance/payment/hncb_pay", "華南銀行・華銀台灣 Pay")
+      shot("", "https://www.hncb.com.tw/wps/portal/HNCB/per_finance/finance/platform/mobile_banking", "華南銀行・華銀支付操作說明")
     ],
     chb: [
       shot("", "https://www.bankchb.com/chb_2a_resource/leap_do/gallery/1744355331127/" + encodeURIComponent("乘車碼QA.pdf"), "彰化銀行・乘車碼問答"),
@@ -99,7 +99,7 @@
     id, name, alias: alias + " TWQR 台灣Pay 臺灣行動支付",
     app: "TWQR 合作金融機構", logo: logo("twqr"), bank: true,
     ride: sharedRide(bankSources[id][0]),
-    pay: bankSources[id][1].image ? bankSources[id][1] : {...reference.pay, shared:true, bankSource:bankSources[id][1], note:'僅供辨識一般付款碼，實際銀行 App 畫面可能不同。'}
+    pay: bankSources[id][1]
   }));
   reference.alias += " " + institutions.map(bank => bank.name + " " + bank.alias).join(" ");
   window.payDirectory = {reference, providers: [reference, ...payments], institutions};
