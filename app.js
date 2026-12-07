@@ -80,14 +80,14 @@
     const source = element("div", "", "source");
     if (data.note) source.append(element("div", data.note));
     source.append(sourceLink(data.label, data.url));
-    if (data.bankSource) source.append(element("span", " · "), sourceLink(data.bankSource.label, data.bankSource.url));
-    article.append(header);
+    if (data.bankSource) source.append(sourceLink(data.bankSource.label, data.bankSource.url));
+    article.append(header, source);
     if (data.tutorial) {
       const tutorial = element("a", "看乘車碼開啟教學", "ride-guide-link");
       tutorial.href = data.tutorial;
       article.append(tutorial);
     }
-    article.append(body, source);
+    article.append(body);
     return article;
   }
 
