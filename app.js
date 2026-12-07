@@ -1,15 +1,13 @@
 (() => {
   const get = id => document.getElementById(id);
-  const search = get("search");
   const grid = get("brands");
   const detail = get("detail");
   const dialog = get("zoom");
   const modes = get("modes");
   const { providers, reference, institutions } = window.payDirectory;
-  const normalize = text => text.normalize("NFKC").toLowerCase().replace(/[\s+_-]/g, "");
   let mode = "compare";
   let active = "";
-  let results = [];
+  const results = providers;
 
   function element(tag, text, className) {
     const node = document.createElement(tag);
@@ -27,11 +25,7 @@
   }
 
   function updateBrands() {
-    const query = normalize(search.value);
-    results = providers.filter(brand => normalize([brand.name, brand.app, brand.alias].join(" ")).includes(query));
     get("count").textContent = results.length + " 個入口";
-    get("no-results").hidden = results.length > 0;
-    get("clear").hidden = !search.value;
     grid.replaceChildren(...results.map(brand => {
       const link = element("a", "", "brand");
       link.href = "#" + brand.id;
@@ -125,17 +119,6 @@
     screens.replaceChildren(...(mode === "compare" ? ["ride", "pay"] : [mode]).map(key => screen(item, key)));
   }
 
-  search.addEventListener("input", updateBrands);
-  search.addEventListener("keydown", event => {
-    if (event.key !== "Enter" || !results.length) return;
-    event.preventDefault();
-    grid.firstElementChild.click();
-  });
-  get("clear").addEventListener("click", () => {
-    search.value = "";
-    updateBrands();
-    search.focus();
-  });
   modes.addEventListener("click", event => {
     const button = event.target.closest("[data-mode]");
     if (!button) return;
