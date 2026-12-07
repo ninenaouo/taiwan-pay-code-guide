@@ -104,7 +104,7 @@
     const showBanks = item.bank || item === reference;
     let notice = get("ticket-warning");
     if (!notice) {
-      notice = element("p", "僅接受乘車碼搭車。購買團體票、腳踏車票等票券，不接受付款碼。");
+      notice = element("p", "🔴 僅接受乘車碼搭車。購買團體票、腳踏車票等票券，不接受付款碼。");
       notice.id = "ticket-warning";
       notice.style.cssText = "color:#b51020;background:#fff1f2;border-left:5px solid #cf1830;padding:12px 16px;font-size:clamp(1.25rem,3vw,1.55rem);font-weight:900;line-height:1.5;margin:14px 0";
       bankList.before(notice);
