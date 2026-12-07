@@ -49,9 +49,6 @@
     {id:"esun",name:"玉山 Wallet",app:"玉山Wallet App",alias:"玉山銀行 玉山支付 玉山wallet E.SUN",
       ride:shot("esun-ride",metroPdf("玉山Wallet乘車碼快捷設定",3),"北捷玉山 Wallet 教學・第 3 頁","畫面可見「建立捷徑」。"),
       pay:shot("esun-pay","https://event.esunbank.com.tw/credit/1070425wallet/tutorial.html#Pay-barcode-TWQR","玉山 Wallet・條碼付教學","顯示玉山 Wallet 的 TWQR 條碼付。")},
-    {id:"ts",name:"台新 Pay",app:"Richart Life App",alias:"臺新銀行 台新銀行 richart life",
-      ride:shot("ts-ride",metroPdf("台新Pay乘車碼快捷設定",3,"?t=20260102"),"北捷台新 Pay 教學・第 3 頁","Richart Life「乘車碼」介面。"),
-      pay:shot("ts-pay","https://web.taishinbank.com.tw/TSB/personal/common/bonus/TSBankBonus-002002/","台新銀行・國內 TWQR 付款教學","Richart Life 的國內支付頁。")}
   ].map(brand => ({...brand,logo:logo(brand.id)}));
   const bankSources = {
     bot: [
@@ -102,7 +99,7 @@
     id, name, alias: alias + " TWQR 台灣Pay 臺灣行動支付",
     app: "TWQR 合作金融機構", logo: logo("twqr"), bank: true,
     ride: sharedRide(bankSources[id][0]),
-    pay: bankSources[id][1]
+    pay: bankSources[id][1].image ? bankSources[id][1] : {...reference.pay, shared:true, bankSource:bankSources[id][1], note:'僅供辨識一般付款碼，實際銀行 App 畫面可能不同。'}
   }));
   reference.alias += " " + institutions.map(bank => bank.name + " " + bank.alias).join(" ");
   window.payDirectory = {reference, providers: [reference, ...payments], institutions};

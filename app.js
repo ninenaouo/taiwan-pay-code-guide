@@ -50,7 +50,7 @@
   function screen(brand, key) {
     const data = brand[key];
     const label = key === "ride" ? "乘車碼" : "一般付款碼";
-    const purpose = key === "ride" ? "搭車時供閘門或驗票機掃描" : "結帳時出示給店家掃描";
+    const purpose = key === "ride" ? "搭車時供閘門或驗票機掃描" : (brand.bank || brand === reference || brand.id === "esun" ? "僅供辨識，本站不接受此碼購票" : "結帳時出示給店家掃描");
     const article = element("article", "", "screen-card");
     const header = element("div", "", "screen-header");
     header.append(element("h3", label), element("p", purpose));
@@ -102,6 +102,14 @@
     get("app-name").textContent = item.app;
     const bankList = get("bank-list");
     const showBanks = item.bank || item === reference;
+    let notice = get("ticket-warning");
+    if (!notice) {
+      notice = element("p", "僅接受乘車碼搭車。購買團體票、腳踏車票等票券，不接受付款碼。");
+      notice.id = "ticket-warning";
+      notice.style.cssText = "color:#b51020;background:#fff1f2;border-left:5px solid #cf1830;padding:12px 16px;font-size:clamp(1.25rem,3vw,1.55rem);font-weight:900;line-height:1.5;margin:14px 0";
+      bankList.before(notice);
+    }
+    notice.hidden = !(showBanks || item.id === "esun");
     bankList.hidden = !showBanks;
     if (showBanks) {
       const links = institutions.map(bank => {
